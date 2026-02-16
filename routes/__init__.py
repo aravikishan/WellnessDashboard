@@ -1,0 +1,1 @@
+"""WellnessDashboard route handlers."""
