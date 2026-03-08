@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+  wellness-dashboard:
+    build: .
+    container_name: wellness-dashboard
+    ports:
+      - "8029:8029"
+    environment:
+      - WELLNESS_PORT=8029
+      - WELLNESS_DEBUG=false
+    volumes:
+      - wellness_data:/app/instance
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8029/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  wellness_data:
